@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface LoaderProps {
@@ -14,39 +17,26 @@ export const GenerateLoader: React.FC<LoaderProps> = ({
   return (
     <div className={cn("relative", classNames || "")}>
       {letters.map((letter, index) => (
-        <span
+        <motion.span
           key={index}
-          className="animate-loaderLetter inline-block text-black opacity-40 dark:text-white"
-          style={{ animationDelay: `${index * 0.1}s` }}
+          className="inline-block text-black dark:text-white"
+          initial={{ opacity: 0.4, scale: 1, y: 0 }}
+          animate={{
+            opacity: [0.4, 1, 0.7, 0.4],
+            scale: [1, 1.15, 1, 1],
+            y: [0, 0, 0, 0],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            delay: index * 0.1,
+            times: [0, 0.2, 0.4, 1],
+            ease: "easeInOut",
+          }}
         >
           {letter}
-        </span>
+        </motion.span>
       ))}
-      <style jsx>{`
-        @keyframes loaderLetter {
-          0%,
-          100% {
-            opacity: 0.4;
-            transform: translateY(0);
-          }
-          20% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-          40% {
-            opacity: 0.7;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-loaderCircle {
-          animation: loaderCircle 5s linear infinite;
-        }
-
-        .animate-loaderLetter {
-          animation: loaderLetter 3s infinite;
-        }
-      `}</style>
     </div>
   );
 };

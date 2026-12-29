@@ -130,7 +130,13 @@ const ContactContactFormSection = () => {
         <div className="flex justify-end pt-1">
           <SubmitBtn disabled={isSubmitting}>
             {isSubmitting ? (
-              <LoaderIcon className="size-4 animate-spin" />
+              <motion.span
+                className="inline-flex"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
+              >
+                <LoaderIcon className="size-4" />
+              </motion.span>
             ) : (
               <span className="inline-flex items-center gap-2">
                 Send message
