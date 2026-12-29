@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useRef, useState, useSyncExternalStore } from "react";
+import { MorphText } from "@/components/morph-text";
 
 export type FloatingDockItem = {
   title?: string;
@@ -197,7 +198,9 @@ function IconContainer({
             transition={{ duration: 0.14 }}
             className="pointer-events-none absolute -top-9 left-1/2 w-fit rounded-md border border-neutral-800/20 bg-neutral-900 px-2.5 py-1 text-[11px] font-medium whitespace-pre text-white shadow-sm dark:border-neutral-200/20 dark:bg-neutral-100 dark:text-neutral-900"
           >
-            {title}
+            <MorphText duration={300} ease={{ stiffness: 320, damping: 28 }}>
+              {title}
+            </MorphText>
           </motion.div>
         )}
       </AnimatePresence>

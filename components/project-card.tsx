@@ -7,6 +7,7 @@ import { Para } from "@/components/para";
 import { AvatarGroup } from "@/components/ui/avatar-group";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { MorphText } from "@/components/morph-text";
 
 interface ProjectCardProps {
   index: number;
@@ -64,7 +65,9 @@ export const ProjectCard = ({
               <span className="size-1.5 rounded-full bg-emerald-400/90" />
             </div>
             <span className="truncate font-mono text-[10px] tracking-tight text-neutral-400 dark:text-neutral-500">
-              {title}
+              <MorphText duration={360} preset="scramble">
+                {hovered ? "Open live site" : title}
+              </MorphText>
             </span>
             <ArrowUpRight className="size-3 shrink-0 text-neutral-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-700 dark:text-neutral-500 dark:group-hover:text-neutral-200" />
           </div>

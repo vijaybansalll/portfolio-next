@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BLOG_CARDS_PROPS } from "@/types/types";
 import Link from "next/link";
 import { Para } from "@/components/para";
+import { MorphText } from "@/components/morph-text";
 import { motion } from "motion/react";
 
 export const BlogGridCard = ({
@@ -13,8 +15,14 @@ export const BlogGridCard = ({
   date,
   index = 0,
 }: BLOG_CARDS_PROPS) => {
+  const [hovered, setHovered] = useState(false);
+
   return (
-    <Link href={`/blog/${slug}`}>
+    <Link
+      href={`/blog/${slug}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       <motion.div
         initial={{ opacity: 0, y: 20, filter: "blur(12px)" }}
         whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -42,7 +50,9 @@ export const BlogGridCard = ({
           </span>
         </div>
         <div className="relative z-10 mb-2 px-5 text-xs text-neutral-600 md:px-5 dark:text-neutral-400">
-          {date}
+          <MorphText duration={360} preset="mask">
+            {hovered ? "Read article →" : date}
+          </MorphText>
         </div>
 
         <Para className="relative z-10 max-w-xs px-5 text-sm md:px-5">

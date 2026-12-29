@@ -4,6 +4,7 @@ import { HairlineFigure } from "@/components/hairline-figure";
 import { SectionHeading } from "@/components/section-heading";
 import { techIcon } from "@/components/tech-icons";
 import { FOCUS_AREAS } from "@/data/profile";
+import { MorphCounter } from "@/components/morph-text";
 
 const ICONS = {
   code: FaCode,
@@ -37,9 +38,10 @@ const FocusSection = () => {
                 <span className="grid size-8 place-items-center rounded-lg border border-neutral-200/70 bg-white text-neutral-700 transition-colors group-hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
                   <Icon className="size-3.5" />
                 </span>
-                <span className="font-mono text-[10px] text-neutral-400 tabular-nums dark:text-neutral-500">
-                  0{index + 1}
-                </span>
+                <MorphCounter
+                  value={`0${index + 1}`}
+                  className="font-mono text-[10px] text-neutral-400 tabular-nums dark:text-neutral-500"
+                />
               </div>
               <h3 className="text-vj-primary dark:text-vj-primary-dark text-sm font-semibold tracking-tight md:text-[15px]">
                 {area.title}

@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import AboutDescription from "@/components/about-description";
 import { Download01 } from "@/components/animate-ui/icons/hugeicons/download-01";
 import { ArrowRight02 } from "@/components/animate-ui/icons/hugeicons/arrow-right-02";
+import { MorphSwap } from "@/components/morph-text";
 
 const HomeHeroSection = () => {
   const LINKS: LinksProps[] = [
@@ -84,7 +85,11 @@ const HomeHeroSection = () => {
             <Link href={"/contact"} className="flex items-center gap-2">
               <NativeMagnetic className="w-full sm:w-fit">
                 <Button className="w-full">
-                  Start a Conversation{" "}
+                  <MorphSwap
+                    text="Start a Conversation"
+                    hoverText="Send me a Message"
+                    duration={380}
+                  />{" "}
                   <ArrowRight02 animateOnHover data-icon="inline-end" />
                 </Button>
               </NativeMagnetic>
@@ -92,7 +97,11 @@ const HomeHeroSection = () => {
             <NativeMagnetic className="w-full sm:w-fit">
               <a href="/vijay-bansal-resume.pdf" download="vijay-bansal-resume.pdf" target="_blank" rel="noopener noreferrer">
                 <Button variant={"outline"} className="w-full">
-                  Download CV
+                  <MorphSwap
+                    text="Download CV"
+                    hoverText="Save Resume"
+                    duration={340}
+                  />
                   <Download01 animateOnHover />
                 </Button>
               </a>

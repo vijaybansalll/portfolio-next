@@ -203,3 +203,13 @@
 .blog-page-block hr {
   @apply my-4 border-neutral-200 md:my-8 dark:border-neutral-700;
 }
+
+.morph-wrap[torph-root],
+.morph-wrap [torph-text] {
+  white-space: normal;
+}
+.morph-wrap[torph-root] {
+  display: inline;
+  width: auto !important;
+  height: auto !important;
+}

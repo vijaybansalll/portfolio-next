@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import { motion } from "motion/react";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { FloatingDock, FloatingDockItem } from "@/components/ui/floating-dock";
@@ -11,8 +12,16 @@ import { Airplay } from "@/components/animate-ui/icons/hugeicons/airplay";
 import { User } from "@/components/animate-ui/icons/hugeicons/user";
 import { FileText } from "@/components/animate-ui/icons/file-text";
 
+const emptySubscribe = () => () => {};
+
 export default function FloatingDockDemo() {
   const pathname = usePathname() ?? "/";
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const [visible, setVisible] = useState(true);
   const lastY = useRef(0);
   const accum = useRef(0);
@@ -110,7 +119,11 @@ export default function FloatingDockDemo() {
     },
 
     {
-      title: "Toggle Theme",
+      title: !mounted
+        ? "Toggle Theme"
+        : resolvedTheme === "dark"
+          ? "Light Mode"
+          : "Dark Mode",
       icon: (
         <AnimatedThemeToggler
           className="flex h-full w-full cursor-pointer items-center justify-center rounded-xl border-none p-0 text-current hover:bg-transparent focus:outline-none dark:hover:bg-transparent"

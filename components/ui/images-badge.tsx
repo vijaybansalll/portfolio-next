@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { MorphText } from "@/components/morph-text";
 
 interface ImagesBadgeProps {
   text: string;
@@ -153,9 +154,12 @@ export function ImagesBadge({
         </motion.div>
       </motion.div>
 
-      <span className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
-        {text}
-      </span>
+      <MorphText
+        duration={360}
+        className="text-sm font-medium text-neutral-700 dark:text-neutral-200"
+      >
+        {isHovered ? text.replace("View", "Browse") : text}
+      </MorphText>
     </Component>
   );
 }

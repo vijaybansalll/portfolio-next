@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { Block } from "@/components/block";
 import SharpBox from "@/components/sharp-box";
 import { ArrowRight02 } from "@/components/animate-ui/icons/hugeicons/arrow-right-02";
+import { MorphSwap } from "@/components/morph-text";
 
 export function CallToAction() {
   return (
@@ -39,7 +40,11 @@ export function CallToAction() {
           >
             <Button>
               <Link href="/contact" className="flex items-center gap-2">
-                Start a Conversation{" "}
+                <MorphSwap
+                  text="Start a Conversation"
+                  hoverText="Send me a Message"
+                  duration={380}
+                />{" "}
                 <ArrowRight02 animateOnHover data-icon="inline-end" />
               </Link>
             </Button>

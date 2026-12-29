@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { MorphText } from "@/components/morph-text";
 import { cn } from "@/lib/utils";
 import { AvatarGroup, type Avatar } from "@/components/ui/avatar-group";
 import {
@@ -239,38 +240,39 @@ export const LayoutTextFlip = ({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className={cn(
-        "relative w-fit overflow-hidden rounded-sm bg-blue-100 px-2 py-1 text-sm backdrop-blur-sm md:bg-white/70 dark:bg-neutral-100/10",
+        "relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-sm bg-blue-100 px-2 py-1 text-sm whitespace-nowrap backdrop-blur-sm md:bg-white/70 dark:bg-neutral-100/10",
         className,
       )}
     >
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={currentIndex}
-          initial={currentIndex === 0 ? false : { y: -40, filter: "blur(20px)", opacity: 0 }}
-          animate={{
-            y: 0,
-            filter: "blur(0px)",
-            opacity: 1,
-          }}
-          exit={{ y: 50, filter: "blur(20px)", opacity: 0 }}
-          transition={{
-            duration: 0.3,
-            ease: "easeInOut",
-          }}
-          className="inline-flex items-center gap-2 whitespace-nowrap"
-        >
-          {currentItem.avatars && currentItem.avatars.length > 0 && (
+        {currentItem.avatars && currentItem.avatars.length > 0 && (
+          <motion.span
+            key={currentIndex}
+            initial={
+              currentIndex === 0
+                ? false
+                : { opacity: 0, scale: 0.75, filter: "blur(6px)" }
+            }
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, scale: 0.75, filter: "blur(6px)" }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex shrink-0 items-center"
+          >
             <AvatarGroup
               avatarUrls={currentItem.avatars}
               showNameOnHover={false}
               bare={bare}
             />
-          )}
-          <span className="font-medium text-neutral-800 dark:text-neutral-200">
-            {currentItem.text}
-          </span>
-        </motion.span>
+          </motion.span>
+        )}
       </AnimatePresence>
+      <MorphText
+        duration={450}
+        ease={{ stiffness: 260, damping: 28 }}
+        className="font-medium text-neutral-800 dark:text-neutral-200"
+      >
+        {currentItem.text}
+      </MorphText>
     </motion.span>
   );
 };

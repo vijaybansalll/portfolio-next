@@ -9,6 +9,7 @@ import { Block } from "@/components/block";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { NativeMagnetic } from "@/components/ui/native-magnetic-shadcnui";
+import { MorphText } from "@/components/morph-text";
 
 type ContactFormValues = {
   name: string;
@@ -129,20 +130,25 @@ const ContactContactFormSection = () => {
 
         <div className="flex justify-end pt-1">
           <SubmitBtn disabled={isSubmitting}>
-            {isSubmitting ? (
-              <motion.span
-                className="inline-flex"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
-              >
-                <LoaderIcon className="size-4" />
-              </motion.span>
-            ) : (
-              <span className="inline-flex items-center gap-2">
-                Send message
-                <Send className="size-3.5" />
-              </span>
-            )}
+            <span className="inline-flex items-center gap-2">
+              {isSubmitting && (
+                <motion.span
+                  className="inline-flex"
+                  animate={{ rotate: 360 }}
+                  transition={{
+                    duration: 0.9,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  <LoaderIcon className="size-4" />
+                </motion.span>
+              )}
+              <MorphText duration={340} ease={{ stiffness: 300, damping: 28 }}>
+                {isSubmitting ? "Sending..." : "Send message"}
+              </MorphText>
+              {!isSubmitting && <Send className="size-3.5" />}
+            </span>
           </SubmitBtn>
         </div>
       </form>
@@ -165,7 +171,7 @@ function FieldError({ message }: { message?: string }) {
           className="flex items-center gap-1.5 overflow-hidden text-xs text-red-500 dark:text-red-400"
         >
           <CircleAlert className="size-3.5 shrink-0" />
-          {message}
+          <MorphText duration={300} wrap>{message}</MorphText>
         </motion.p>
       )}
     </AnimatePresence>

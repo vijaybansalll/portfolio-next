@@ -4,6 +4,7 @@ import { HairlineFigure } from "@/components/hairline-figure";
 import { SectionHeading } from "@/components/section-heading";
 import { techIcon } from "@/components/tech-icons";
 import { SKILL_GROUPS } from "@/data/skills";
+import { MorphCounter } from "@/components/morph-text";
 
 const pillClassName =
   "dark:text-vj-secondary-dark inline-flex items-center gap-1.5 rounded-md border border-neutral-200/70 bg-white px-2 py-1 text-xs text-neutral-600 transition-[border-color,color] duration-150 hover:border-neutral-300 hover:text-neutral-900 dark:border-neutral-800/80 dark:bg-neutral-900 dark:hover:border-neutral-700 dark:hover:text-neutral-100";
@@ -32,9 +33,10 @@ const SkillsSection = () => {
               <h3 className="text-vj-primary dark:text-vj-primary-dark text-sm font-semibold tracking-tight">
                 {group.title}
               </h3>
-              <span className="font-mono text-[10px] text-neutral-400 tabular-nums dark:text-neutral-500">
-                {String(group.items.length).padStart(2, "0")}
-              </span>
+              <MorphCounter
+                value={String(group.items.length).padStart(2, "0")}
+                className="font-mono text-[10px] text-neutral-400 tabular-nums dark:text-neutral-500"
+              />
             </div>
             <div className="flex flex-wrap gap-2">
               {group.items.map((item) =>

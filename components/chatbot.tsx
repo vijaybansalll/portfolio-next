@@ -13,6 +13,7 @@ import {
 import { MessageCircleMore } from "@/components/animate-ui/icons/hugeicons/message-circle-more";
 import { X } from "@/components/animate-ui/icons/x";
 import { Sent } from "@/components/animate-ui/icons/hugeicons/sent";
+import { MorphText } from "@/components/morph-text";
 
 const SUGGESTIONS = [
   "What projects have you built?",
@@ -136,8 +137,17 @@ export function Chatbot() {
                   <span className="text-sm font-semibold">
                     Vijay&apos;s AI Assistant
                   </span>
-                  <span className="rounded-full bg-green-100 px-1.5 py-0.5 text-xs text-green-500 dark:bg-green-950 dark:text-green-400">
-                    Online
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 py-0.5 text-xs transition-colors",
+                      loading
+                        ? "bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400"
+                        : "bg-green-100 text-green-500 dark:bg-green-950 dark:text-green-400",
+                    )}
+                  >
+                    <MorphText duration={320} ease={{ stiffness: 300, damping: 28 }}>
+                      {loading ? "Thinking..." : "Online"}
+                    </MorphText>
                   </span>
                 </div>
               </div>
@@ -303,7 +313,9 @@ export function Chatbot() {
         </TooltipTrigger>
 
         <TooltipContent className="z-50">
-          <p> {isOpen ? "Close Chat" : "Open Chat"}</p>
+          <MorphText as="p" duration={300}>
+            {isOpen ? "Close Chat" : "Open Chat"}
+          </MorphText>
         </TooltipContent>
       </Tooltip>
     </div>
