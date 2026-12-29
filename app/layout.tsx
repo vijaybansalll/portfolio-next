@@ -10,6 +10,7 @@ import FloatingDockDemo from "@/components/floating-dock-demo";
 import HomeHeroSection from "@/sections/HomeHeroSection";
 import Aurora from "@/components/Aurora";
 import { DynamicChatbot } from "@/components/dynamic-chatbot";
+import { AgentationProvider } from "@/components/agentation-provider";
 
 export const metadata: Metadata = {
   title: "Vijay Bansal",
@@ -36,6 +37,12 @@ export default function RootLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="system">
           <TooltipProvider>
+            <a
+              href="#main-content"
+              className="sr-only fixed top-3 left-3 z-[100] rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white focus:not-sr-only dark:bg-neutral-100 dark:text-neutral-900"
+            >
+              Skip to content
+            </a>
             <div className="relative mx-auto h-full min-h-screen w-full">
               <div className="relative h-80 w-full md:h-70">
                 <Aurora
@@ -66,6 +73,7 @@ export default function RootLayout({
             <Toaster position="top-center" />
             <DynamicChatbot />
             <FloatingDockDemo />
+            <AgentationProvider />
           </TooltipProvider>
         </ThemeProvider>
       </body>

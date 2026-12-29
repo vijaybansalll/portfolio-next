@@ -1,6 +1,7 @@
 import { getAllPosts } from "@/lib/posts";
 import { Block } from "@/components/block";
 import BlogCard from "@/components/blog-card";
+import { HairlineFigure } from "@/components/hairline-figure";
 import { SectionHeading } from "@/components/section-heading";
 
 const HomeBlogSection = () => {
@@ -8,12 +9,21 @@ const HomeBlogSection = () => {
 
   return (
     <Block>
-      <SectionHeading className="mb-6">
-        Sharing knowledge as I learn
-      </SectionHeading>
-      <div className="flex flex-col gap-6">
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="min-w-0">
+          <SectionHeading>Sharing knowledge as I learn</SectionHeading>
+          <p className="mt-2.5 max-w-md text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+            Field notes on UI engineering, motion, Tailwind CSS, and modern
+            Next.js architecture.
+          </p>
+        </div>
+        <HairlineFigure name="writing-desk" compact className="shrink-0 sm:w-[190px]" />
+      </div>
+      <div className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-900">
         {POSTS.map((post) => (
-          <BlogCard key={post.slug} {...post} />
+          <div key={post.slug} className="py-1 first:pt-0 last:pb-0">
+            <BlogCard {...post} />
+          </div>
         ))}
       </div>
     </Block>

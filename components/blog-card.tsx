@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { BLOG_CARDS_PROPS } from "@/types/types";
 import { Para } from "@/components/para";
 import Link from "next/link";
@@ -10,18 +11,24 @@ const BlogCard = ({
   featured = false,
 }: BLOG_CARDS_PROPS) => {
   return (
-    <Link key={title} href={featured ? `/blog` : `/blog/${slug}`}>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <div className="flex-4">
-          <h3 className="text-vj-primary dark:text-vj-primary-dark mb-2 font-semibold tracking-tight">
+    <Link
+      href={featured ? `/blog` : `/blog/${slug}`}
+      className="group -mx-3 flex flex-col gap-2 rounded-xl border border-transparent p-3 transition-[border-color,background-color] duration-200 hover:border-neutral-200/80 hover:bg-neutral-50/80 sm:flex-row sm:items-start sm:justify-between dark:hover:border-neutral-800/80 dark:hover:bg-neutral-900/40"
+    >
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="flex items-center gap-1.5">
+          <h3 className="text-vj-primary dark:text-vj-primary-dark text-sm font-semibold tracking-tight transition-colors group-hover:text-neutral-950 md:text-[15px] dark:group-hover:text-white">
             {title}
           </h3>
-          <Para>{description}</Para>
+          <ArrowUpRight className="size-3.5 shrink-0 text-neutral-400 opacity-0 transition-[transform,opacity] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 dark:text-neutral-500" />
         </div>
-        <div className="flex-1">
-          <Para className="text-xs sm:text-sm">{date}</Para>
-        </div>
+        <Para className="line-clamp-2 max-w-xl text-xs leading-relaxed md:text-[13px]">
+          {description}
+        </Para>
       </div>
+      <Para className="shrink-0 font-mono text-[11px] text-neutral-400 tabular-nums sm:pt-0.5 dark:text-neutral-500">
+        {date}
+      </Para>
     </Link>
   );
 };

@@ -1,26 +1,21 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { CircleAlert, LoaderIcon } from "lucide-react";
+import { CircleAlert, LoaderIcon, Send } from "lucide-react";
 import { toast } from "sonner";
+import { AnimatePresence, motion } from "motion/react";
+import React from "react";
 import { Block } from "@/components/block";
 import { cn } from "@/lib/utils";
-import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { NativeMagnetic } from "@/components/ui/native-magnetic-shadcnui";
-import React from "react";
-
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 type ContactFormValues = {
   name: string;
   email: string;
   message: string;
 };
+
 const ContactContactFormSection = () => {
   const {
     register,
@@ -49,145 +44,127 @@ const ContactContactFormSection = () => {
       loading: "Sending message...",
       success: () => {
         reset();
-        return "Message sent successfully 🚀";
+        return "Message sent successfully";
       },
       error: "Something went wrong. Please try again.",
     });
   };
+
   return (
-    <Block>
+    <Block className="pt-2">
       <form
         onSubmit={handleSubmit(formSubmit)}
-        className="mx-auto flex flex-col gap-6"
+        noValidate
+        className="flex flex-col gap-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 p-5 sm:p-8 dark:border-neutral-800/80 dark:bg-neutral-950/60"
       >
-        <InputContainer className="relative">
-          <Label htmlFor="name">Name</Label>
-          <Input
-            id="name"
-            type="text"
-            placeholder="Shubham Bansal"
-            {...register("name", {
-              required: "Please enter your name!",
-              pattern: {
-                value: /^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{3,}$/,
-                message:
-                  "Name must contain only letters and be at least 3 characters!",
-              },
-            })}
-            className={
-              errors.name
-                ? "outline-2 outline-red-500 focus:ring-red-500 dark:focus:ring-red-500"
-                : ""
-            }
-          />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <InputContainer>
+            <Label htmlFor="name">Name</Label>
+            <Input
+              id="name"
+              type="text"
+              placeholder="Your name"
+              aria-invalid={Boolean(errors.name)}
+              {...register("name", {
+                required: "Please enter your name.",
+                pattern: {
+                  value: /^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{3,}$/,
+                  message: "Use letters only (minimum 3 characters).",
+                },
+              })}
+              className={
+                errors.name
+                  ? "border-red-400 focus:ring-red-400/30 dark:border-red-500/70"
+                  : ""
+              }
+            />
+            <FieldError message={errors.name?.message} />
+          </InputContainer>
 
-          {errors.name && (
-            <div className="absolute right-2 bottom-3">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <CircleAlert
-                    className={cn(
-                      "size-4 text-neutral-600",
-                      errors.name && "cursor-help text-red-500",
-                    )}
-                  />
-                </TooltipTrigger>
-                <TooltipContent className="z-50">
-                  <ErrorText>{errors.name.message}</ErrorText>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-          )}
-        </InputContainer>
-        <InputContainer className="relative">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="shubham.bansal@outlook.com"
-            {...register("email", {
-              required: "Please enter your email!",
-              pattern: {
-                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                message: "Please enter a valid email address!",
-              },
-            })}
-            className={
-              errors.email
-                ? "outline-2 outline-red-500 focus:ring-red-500 dark:focus:ring-red-500"
-                : ""
-            }
-          />
+          <InputContainer>
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              aria-invalid={Boolean(errors.email)}
+              {...register("email", {
+                required: "Please enter your email.",
+                pattern: {
+                  value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                  message: "Please enter a valid email address.",
+                },
+              })}
+              className={
+                errors.email
+                  ? "border-red-400 focus:ring-red-400/30 dark:border-red-500/70"
+                  : ""
+              }
+            />
+            <FieldError message={errors.email?.message} />
+          </InputContainer>
+        </div>
 
-          {errors.email && (
-            <div className="absolute right-2 bottom-3">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <CircleAlert
-                    className={cn(
-                      "size-4 text-neutral-600",
-                      errors.email && "cursor-help text-red-500",
-                    )}
-                  />
-                </TooltipTrigger>
-                <TooltipContent className="z-50">
-                  <ErrorText>{errors.email.message}</ErrorText>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-          )}
-        </InputContainer>
-        <InputContainer className="relative">
+        <InputContainer>
           <Label htmlFor="message">Message</Label>
           <Textarea
             id="message"
-            placeholder="Your message here..."
+            placeholder="Tell me a bit about your project or idea..."
+            aria-invalid={Boolean(errors.message)}
             {...register("message", {
-              required: "Please enter your message!",
+              required: "Please enter your message.",
               minLength: {
                 value: 10,
-                message: "Message must be at least 10 characters!",
+                message: "Message must be at least 10 characters.",
               },
             })}
             className={
               errors.message
-                ? "outline-2 outline-red-500 focus:ring-red-500 dark:focus:ring-red-500"
+                ? "border-red-400 focus:ring-red-400/30 dark:border-red-500/70"
                 : ""
             }
           />
-
-          {errors.message && (
-            <div className="absolute right-2 bottom-2">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <CircleAlert
-                    className={cn(
-                      "size-4 text-neutral-600",
-                      errors.message && "cursor-help text-red-500",
-                    )}
-                  />
-                </TooltipTrigger>
-                <TooltipContent className="z-50">
-                  <ErrorText>{errors.message.message}</ErrorText>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-          )}
+          <FieldError message={errors.message?.message} />
         </InputContainer>
 
-        <SubmitBtn disabled={isSubmitting}>
-          {isSubmitting ? (
-            <LoaderIcon className="animate-spin text-white" />
-          ) : (
-            "Submit"
-          )}
-        </SubmitBtn>
+        <div className="flex justify-end pt-1">
+          <SubmitBtn disabled={isSubmitting}>
+            {isSubmitting ? (
+              <LoaderIcon className="size-4 animate-spin" />
+            ) : (
+              <span className="inline-flex items-center gap-2">
+                Send message
+                <Send className="size-3.5" />
+              </span>
+            )}
+          </SubmitBtn>
+        </div>
       </form>
     </Block>
   );
 };
 
 export default ContactContactFormSection;
+
+function FieldError({ message }: { message?: string }) {
+  return (
+    <AnimatePresence initial={false}>
+      {message && (
+        <motion.p
+          initial={{ opacity: 0, y: -4, height: 0 }}
+          animate={{ opacity: 1, y: 0, height: "auto" }}
+          exit={{ opacity: 0, y: -4, height: 0 }}
+          transition={{ duration: 0.18 }}
+          role="alert"
+          className="flex items-center gap-1.5 overflow-hidden text-xs text-red-500 dark:text-red-400"
+        >
+          <CircleAlert className="size-3.5 shrink-0" />
+          {message}
+        </motion.p>
+      )}
+    </AnimatePresence>
+  );
+}
 
 export const InputContainer = ({
   children,
@@ -198,11 +175,11 @@ export const InputContainer = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+      initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className={cn("flex flex-col gap-2", className)}
+      transition={{ duration: 0.35 }}
+      className={cn("flex flex-col gap-1.5", className)}
     >
       {children}
     </motion.div>
@@ -216,7 +193,7 @@ export const Label = ({
   return (
     <label
       {...rest}
-      className="text-vj-secondary dark:text-vj-secondary-dark text-sm font-medium tracking-tight"
+      className="text-vj-primary dark:text-vj-primary-dark text-xs font-medium tracking-tight"
     >
       {children}
     </label>
@@ -233,7 +210,7 @@ export const Input = ({
     <input
       {...rest}
       className={cn(
-        "text-vj-primary dark:text-vj-primary-dark rounded-md border border-neutral-200 px-3 py-2 text-sm shadow-sm focus:ring-2 focus:ring-neutral-400 focus:outline-none dark:border-neutral-700 dark:bg-neutral-900 dark:focus:ring-neutral-600",
+        "text-vj-primary dark:text-vj-primary-dark rounded-lg border border-neutral-200/80 bg-white px-3 py-2 text-sm transition-colors placeholder:text-neutral-400 focus:border-neutral-400 focus:ring-2 focus:ring-neutral-400/20 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900/70 dark:placeholder:text-neutral-500 dark:focus:border-neutral-600 dark:focus:ring-neutral-600/30",
         className,
       )}
     />
@@ -249,18 +226,13 @@ export const Textarea = ({
   return (
     <textarea
       {...rest}
-      rows={4}
+      rows={5}
       className={cn(
-        "text-vj-primary dark:text-vj-primary-dark resize-none rounded-md border border-neutral-200 px-3 py-2 text-sm shadow-sm focus:ring-2 focus:ring-neutral-400 focus:outline-none dark:border-neutral-700 dark:bg-neutral-900 dark:focus:ring-neutral-600",
+        "text-vj-primary dark:text-vj-primary-dark resize-none rounded-lg border border-neutral-200/80 bg-white px-3 py-2 text-sm transition-colors placeholder:text-neutral-400 focus:border-neutral-400 focus:ring-2 focus:ring-neutral-400/20 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900/70 dark:placeholder:text-neutral-500 dark:focus:border-neutral-600 dark:focus:ring-neutral-600/30",
         className,
       )}
     />
   );
-};
-
-export const ErrorText = ({ children }: { children?: React.ReactNode }) => {
-  if (!children) return null;
-  return <p className="text-xs">{children}</p>;
 };
 
 export function SubmitBtn({
@@ -271,10 +243,10 @@ export function SubmitBtn({
   children: React.ReactNode;
 }) {
   return (
-    <NativeMagnetic className="w-full">
+    <NativeMagnetic className="w-full sm:w-fit">
       <Button
         type="submit"
-        className={cn("w-full cursor-pointer", className)}
+        className={cn("w-full cursor-pointer sm:px-6", className)}
         {...props}
       >
         {children}

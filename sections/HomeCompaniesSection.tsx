@@ -1,4 +1,5 @@
 import { Block } from "@/components/block";
+import { HairlineFigure } from "@/components/hairline-figure";
 import { SectionHeading } from "@/components/section-heading";
 import WorkCard from "@/components/word-card";
 import { WORK_COMPANIES } from "@/data/work-experiences";
@@ -6,8 +7,17 @@ import { WORK_COMPANIES } from "@/data/work-experiences";
 const HomeCompaniesSection = () => {
   return (
     <Block>
-      <SectionHeading className="mb-6">Worked at reputed firm</SectionHeading>
-      <div className="flex flex-col gap-6">
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="min-w-0">
+          <SectionHeading>Worked at reputed firm</SectionHeading>
+          <p className="mt-2.5 max-w-md text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+            Building customer-facing web apps, design systems, and responsive
+            marketing surfaces.
+          </p>
+        </div>
+        <HairlineFigure name="career-steps" compact className="shrink-0 sm:w-[190px]" />
+      </div>
+      <div className="flex flex-col gap-3">
         {WORK_COMPANIES.map((company) => (
           <WorkCard key={company.companyName} {...company} />
         ))}

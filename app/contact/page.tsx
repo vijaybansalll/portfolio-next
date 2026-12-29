@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const ContactPage = () => {
   return (
-    <div className="m-auto max-w-lg">
+    <div>
       <ContactHeroSection />
       <ContactContactFormSection />
     </div>
