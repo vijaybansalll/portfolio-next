@@ -116,7 +116,7 @@ export function Chatbot() {
     setLoading(false);
   };
   return (
-    <div className="fixed right-6 bottom-6 z-50 flex flex-col items-end gap-4">
+    <div className="fixed right-4 bottom-24 z-50 flex flex-col items-end gap-4 sm:right-6 md:bottom-6">
       <AnimatePresence>
         {isOpen && (
           <motion.div
