@@ -63,7 +63,7 @@ const FloatingDockDesktop = ({
       onMouseMove={isMobile ? undefined : (e) => mouseX.set(e.clientX)}
       onMouseLeave={isMobile ? undefined : () => mouseX.set(Infinity)}
       className={cn(
-        "mx-auto flex h-14 items-end gap-1.5 rounded-2xl border border-neutral-200 bg-white/95 px-2 pb-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl md:gap-2 md:px-2.5 dark:border-neutral-800 dark:bg-neutral-950/95 dark:shadow-[0_8px_30px_rgb(0,0,0,0.55)]",
+        "mx-auto flex h-14 items-end gap-1.5 rounded-2xl border border-neutral-200 bg-white/95 px-2 pb-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-md md:gap-2 md:px-2.5 dark:border-neutral-800 dark:bg-neutral-950/95 dark:shadow-[0_8px_30px_rgb(0,0,0,0.55)]",
         className,
       )}
     >

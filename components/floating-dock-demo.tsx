@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { FloatingDock, FloatingDockItem } from "@/components/ui/floating-dock";
 import { Home03 } from "@/components/animate-ui/icons/hugeicons/home-03";
@@ -11,6 +13,62 @@ import { FileText } from "@/components/animate-ui/icons/file-text";
 
 export default function FloatingDockDemo() {
   const pathname = usePathname() ?? "/";
+  const [visible, setVisible] = useState(true);
+  const lastY = useRef(0);
+  const accum = useRef(0);
+
+  useEffect(() => {
+    setVisible(true);
+    lastY.current = window.scrollY;
+    accum.current = 0;
+  }, [pathname]);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      requestAnimationFrame(() => {
+        const currentY = Math.max(0, window.scrollY);
+        const delta = currentY - lastY.current;
+        const nearBottom =
+          window.innerHeight + currentY >=
+          document.documentElement.scrollHeight - 80;
+
+        if (nearBottom) {
+          setVisible(false);
+          accum.current = 0;
+        } else if (currentY < 80) {
+          setVisible(true);
+          accum.current = 0;
+        } else if (delta !== 0) {
+          if (
+            (delta > 0 && accum.current < 0) ||
+            (delta < 0 && accum.current > 0)
+          ) {
+            accum.current = 0;
+          }
+          accum.current += delta;
+
+          if (accum.current > 24) {
+            setVisible(false);
+            accum.current = 0;
+          } else if (accum.current < -16) {
+            setVisible(true);
+            accum.current = 0;
+          }
+        }
+
+        lastY.current = currentY;
+        ticking = false;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -63,8 +121,22 @@ export default function FloatingDockDemo() {
   ];
 
   return (
-    <div className="fixed inset-x-0 bottom-5 z-50 mx-auto flex w-fit items-center justify-center">
+    <motion.div
+      initial={false}
+      animate={{
+        y: visible ? 0 : 24,
+        opacity: visible ? 1 : 0,
+      }}
+      transition={{
+        duration: 0.32,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="fixed inset-x-0 bottom-5 z-50 mx-auto flex w-fit items-center justify-center transform-gpu"
+      style={{
+        pointerEvents: visible ? "auto" : "none",
+      }}
+    >
       <FloatingDock items={links} />
-    </div>
+    </motion.div>
   );
 }
