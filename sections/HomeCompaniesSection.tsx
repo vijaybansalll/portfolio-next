@@ -7,7 +7,7 @@ import { WORK_COMPANIES } from "@/data/work-experiences";
 const HomeCompaniesSection = () => {
   return (
     <Block>
-      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <div className="mb-6 flex flex-row items-center justify-between gap-3 sm:gap-4">
         <div className="min-w-0">
           <SectionHeading>Worked at reputed firm</SectionHeading>
           <p className="mt-2.5 max-w-md text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -15,7 +15,7 @@ const HomeCompaniesSection = () => {
             marketing surfaces.
           </p>
         </div>
-        <HairlineFigure name="career-steps" compact className="shrink-0 sm:w-[190px]" />
+        <HairlineFigure name="career-steps" compact className="w-[124px] shrink-0 sm:w-[165px] md:w-[190px]" />
       </div>
       <div className="flex flex-col gap-3">
         {WORK_COMPANIES.map((company) => (

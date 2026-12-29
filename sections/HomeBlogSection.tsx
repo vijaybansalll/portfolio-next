@@ -9,7 +9,7 @@ const HomeBlogSection = () => {
 
   return (
     <Block>
-      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <div className="mb-6 flex flex-row items-center justify-between gap-3 sm:gap-4">
         <div className="min-w-0">
           <SectionHeading>Sharing knowledge as I learn</SectionHeading>
           <p className="mt-2.5 max-w-md text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -17,7 +17,7 @@ const HomeBlogSection = () => {
             Next.js architecture.
           </p>
         </div>
-        <HairlineFigure name="writing-desk" compact className="shrink-0 sm:w-[190px]" />
+        <HairlineFigure name="writing-desk" compact className="w-[124px] shrink-0 sm:w-[165px] md:w-[190px]" />
       </div>
       <div className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-900">
         {POSTS.map((post) => (

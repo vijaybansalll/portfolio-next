@@ -8,7 +8,7 @@ import { HairlineFigure } from "@/components/hairline-figure";
 const ContactHeroSection = () => {
   return (
     <Block className="mt-0 border-0 pt-0 shadow-[none] dark:shadow-[none]">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <div className="flex flex-row items-center justify-between gap-3 sm:gap-4">
         <div className="min-w-0">
           <Heading>Contact Me</Heading>
           <Para className="max-w-lg pt-4 text-sm md:text-base">
@@ -25,7 +25,7 @@ const ContactHeroSection = () => {
             <CopyEmail email={PROFILE.email} />
           </div>
         </div>
-        <HairlineFigure name="mail-tray" compact className="shrink-0 sm:w-[205px]" />
+        <HairlineFigure name="mail-tray" compact className="w-[124px] shrink-0 sm:w-[175px] md:w-[205px]" />
       </div>
     </Block>
   );

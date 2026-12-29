@@ -257,11 +257,12 @@ export const NavbarLogo = ({ className }: { className?: string }) => {
       <Image
         src="/logo.jpg"
         alt="Vijay Bansal logo"
-        width={40}
-        height={40}
+        width={240}
+        height={240}
+        quality={95}
         priority
-        sizes="40px"
-        className={cn("rounded-full", className)}
+        sizes="(max-width: 768px) 120px, 160px"
+        className={cn("rounded-full object-cover", className)}
       />
     </Link>
   );
